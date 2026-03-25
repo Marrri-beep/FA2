@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <form onsubmit="return printSummary()">
+        <label for="fname">Patient's full name:</label><br>
+        <input type="text" id="fname" name="fname"><br>
+
+        <label for="id">ID number:</label><br>
+        <input type="text" id="id" name="id"><br>
+
+        <label for="opt">Service options:</label>
+        <select name="opt" id="opt">
+        <option value="den"> Dental Check-up (PHP 850)</option>
+        <option value="eye">Eye Check-up (PHP 900)</option>
+        <option value="phy"> Physical Exam (PHP 800)</option>
+        </select><br>
+
+        <label for="num">Number of sessions needed (MAX: 3):</label>
+        <input type="number" id ="num" name="num" min="1" max="3"><br>
+
+        <label for="cty">Costumer Type:</label>
+        <select name="cty" id="cty">
+        <option value="reg"> Regular</option>
+        <option value="pwd">PWD/Senior</option>
+        </select><br><br>
+
+        <input type="submit" value="Book Appointment">
+    </form>
+
+
+    <script>
+    function calculateSubtotal(service, sessions) {
+        let pri;
+        switch(service) {
+        case "den":
+        pri=850;
+        break;
+        case "eye":
+        pri=900;
+        break;
+        case "phy":
+        pri=800;
+        break;
+        default:
+        pri="Service not found";
+        return 0;
+    }
+        return pri*sessions;
+    }
+
+    function calculateDiscount(total, custType) {
+        if (custType==="pwd") {
+        return total*0.15;
+        }
+        return 0;
+    }
+
+    function printSummary() {
+        let name = document.getElementById("fname").value;
+        let id = document.getElementById("id").value;
+        let service = document.getElementById("opt").value;
+        let qua = parseInt(document.getElementById("num").value);
+        let custType = document.getElementById("cty").value;
+        let subt = calculateSubtotal(service, qua);
+        let disc = calculateDiscount(subt, custType);
+        let total = subt - disc;
+        let serviceL;
+
+    switch (service) {
+        case "den":
+        serviceL= "Dental Check-up (PHP 150)";
+        break;
+        case "eye":
+        serviceL= "Eye Check-up (PHP 200)";
+        break;
+        case "phy":
+        serviceL= "Physical Exam (PHP 250)";
+        break;
+        default:
+        serviceL= "Unknown Service";
+    }
+
+    document.getElementById("output").innerHTML =
+        "Name: " + name + "<br>" +
+        "ID: " + id + "<br>" +
+        "Order: " + serviceL + "<br>" +
+        "Quantity: " + qua + "<br>" +
+        "Subtotal: PHP " + subt + "<br>" +
+        "Discount: PHP " + disc + "<br>" +
+        "Total: PHP " + total;
+
+        return false;
+}
+    </script>
+
+    <h1>Appointment Summary</h1>
+    <p id="output"></p>
+
+</body>
+</html>
